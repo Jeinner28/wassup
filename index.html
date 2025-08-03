@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css">
+  <title>Document</title>
+  <style>
+    /* ============ Estilo para la pantalla de carga =========== */
+/* ============ Estilo para la pantalla de carga =========== */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Añadido para evitar que el contenido toque los bordes en móviles */
+  box-sizing: border-box;
+  z-index: 9999; /* asegúrate que esté por encima de todo */
+  text-align: center; /* Alinea el texto centrado */
+}
+
+/* Para que el encabezado no sea muy grande en pantallas pequeñas */
+.loading-screen h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+  color: black;
+}
+
+/* La imagen ajusta su tamaño automáticamente, pero puedes limitar su ancho */
+.loading-screen img {
+  max-width: 80%; /* Hace que la imagen no ocupe más del 80% del ancho del contenedor */
+  height: auto;
+  width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Media query para pantallas menores a 600px */
+@media (max-width: 600px) {
+  .loading-screen h2 {
+    font-size: 1.5rem; /* Reduce tamaño en móviles */
+  }
+  .loading-screen img {
+    max-width: 70%; /* Ajusta aún más en pantallas pequeñas */
+  }
+}
+/* ============ Estilo para la pantalla de carga =========== */
+/* ============ Estilo para la pantalla de carga =========== */
+
+
+
+
+    body {
+      background: black;
+      margin: 0;
+      font-family: 'Fira Code', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+/* ============ Estilo para el header =========== */
+/* ============ Estilo para el header =========== */
+    header {
+      position: relative;
+      height: 300px; /* ajusta según tu diseño */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Estilo para la cara de Anonymous */
+    .anonymous-face {
+      position: relative;
+      z-index: -199;
+      width: 300px; /* ajusta según necesites */
+      height: auto;
+    }
+
+    .falling-numbers {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* para que no bloqueen interacción */
+    }
+
+    .falling-number {
+      position: absolute;
+      top: -50px;
+      font-size: 45px;
+      font-weight: bolder;
+      font-family: 'Fira Code', monospace;
+      /* Verde brillante con un toque oscuro */
+      color: #18c618a5; /* Un verde brillante oscuro */
+      /* Sombra para profundidad */
+      text-shadow: 
+          2px 2px 4px rgba(0, 0, 0, 0.7),
+          0 0 10px rgba(51, 255, 51, 0.6);
+      opacity: 0.9;
+      will-change: top, opacity;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(400px);
+        opacity: 0;
+      }
+    }
+/* ============ Estilo para el header =========== */
+/* ============ Estilo para el header =========== */
+
+
+
+    
+/* ============ Estilo para el menú de opciones =========== */
+/* ============ Estilo para el menú de opciones =========== */
+/* Contenedor principal centrado */
+  .navigation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  /* Estilo para el menú con animación de aparecer desde abajo */
+  .menu-box {
+    background: linear-gradient(135deg, #000000, #000000, #000000);    
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    width: 300px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Animación para aparecer desde abajo */
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideIn 1s forwards;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* Para que pueda posicionarse sticky en modo móvil */
+  }
+
+  /* Animación keyframes */
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Efecto hover en el rectángulo */
+  .menu-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(2, 117, 14, 0.8);
+  }
+
+  /* Estilo para los enlaces */
+  .menu-link {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    color: #e0e0e0;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #36970c, #000000, #235605);
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+  /* Hover en los enlaces */
+  .menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #40ff00;
+    transform: scale(1.05);
+  }
+
+  /* Opcional: estilos para un efecto más misterioso */
+  .menu-link:active {
+    transform: scale(0.98);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Estilo para el menú sticky en scroll */
+/* Estilo para el botón toggle en la esquina superior derecha */
+.toggle-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+      background: linear-gradient(135deg, #36970c, #000000, #235605);
+
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  font-size: 16px;
+}
+
+/* Estilo para el menú sticky en la esquina superior derecha */
+.sticky-menu {
+  position: fixed;
+  top: 50px; /* debajo del botón */
+  right: 10px;
+  width: 150px;
+  z-index: 1000;
+  flex-direction: column;
+  background: linear-gradient(135deg, #000000, #000000, #000000);
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  opacity: 0;
+  visibility: hidden; /* para ocultar sin ocupar espacio */
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  display: flex;
+}
+
+/* Mostrar u ocultar el menú */
+.sticky-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Opcional: estilos para los enlaces del menú */
+.menu-link {
+  color: #fff;
+  padding: 8px 12px;
+  text-decoration: none;
+  margin: 4px 0;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.menu-link:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+/* ============ Estilo para el menú de opciones =========== */
+/* ============ Estilo para el menú de opciones =========== */
+
+/* ============ Estilo para la carta =========== */
+/* ============ Estilo para la carta =========== */
+/* Sección de la carta */
+    .card-section {
+      opacity: 0; /* inicial oculto */
+      transform: translateX(-100px); /* desde la izquierda */
+      transition: opacity 1s ease, transform 1s ease;
+      max-width: 600px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, #076107, #000000, #0a7104);
+      padding: 20px;
+      border-radius: 10px;
+      justify-content: center;
+      text-align: center;
+      color: rgb(255, 255, 255);
+      width: 300px;
+      
+    }
+
+    /* Clase que se añadirá al hacer scroll para activar la animación */
+    .card-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Estilo del botón */
+    .enter-button {
+      display: block;
+    padding: 15px;
+    text-align: center;
+    color: #e0e0e0;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ae0f0f, #000000, #ae0f0f);
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+    /* Opcional: cambiar estilo al pasar mouse */
+    .enter-button:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #f23228;
+      transform: scale(1.05);
+    }
+
+      
+/* ============ Estilo para la carta =========== */
+/* ============ Estilo para la carta =========== */
+
+
+
+
+/* ============ Estilo para detalles de sorteo=========== */
+/* ============ Estilo para detalles de sorteo=========== */
+
+#ticketSection h1 {
+  color: rgb(254, 254, 254);
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Estilo para detalles de sorteo */
+.details {
+    background-image: url(background-details.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 500px;
+    margin-bottom: 50px;
+    color: white;
+    position: relative;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+
+.prizes-date {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  
+}
+
+/* Estilo actualizado para la clase .prize */
+.prize {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 80px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.7),
+        4px 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 10px;
+    
+}
+
+/* Lista en la esquina inferior izquierda */
+.prizes-container {
+    position: absolute;
+    bottom: 10px;
+    left: 1px;
+    max-width: 400px;
+    max-height: 150px;
+    background: #0000009b;
+}
+
+.prizes-list {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    width: 380px;
+    line-height: 20px;
+}
+
+/* Opcional: quitar los estilos de lista en li si preferir */
+
+/* ============ Estilo para detalles de sorteo=========== */
+/* ============ Estilo para detalles de sorteo=========== */
+
+
+/* ============ Estilo para el formulario =========== */
+/* ============ Estilo para el formulario =========== */
+  /* Tipografía moderna */
+
+
+/* Título */
+h2 {
+  text-align: center;
+  font-size: 2em;
+  color: white;
+  margin-bottom: 20px;
+}
+
+/* Control de cantidad */
+/* Contenedor principal para mayor estilo */
+.ticket-selection {
+  max-width: 600px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  padding: 30px;
+  border: solid;
+  border-color: rgb(247, 247, 247);
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+/* TITULO DE ELECCION TICKETS */
+.ticket-selection h2{
+  color: rgb(255, 255, 255);
+}
+/* Control de tickets */
+
+/* Control de tickets */
+.tickets-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Estilo para los botones de incremento y decremento */
+#incrementBtn, #decrementBtn {
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.8em;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+/* Efecto en hover para botones */
+#incrementBtn:hover, #decrementBtn:hover {
+  background: linear-gradient(135deg, #3c3b3b, #000000);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Input de número */
+#ticketCount {
+  width: 80px;
+  height: 60px;
+  font-size: 1.8em;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Enfocado en input */
+#ticketCount:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+}
+
+/* ======= BOTONES DE INCREMENTAR Y DISMINUIR ================= */
+/* ======= BOTONES DE INCREMENTAR Y DISMINUIR ================= */
+
+#ticketCount {
+  width: 80px;
+  height: 50px;
+  font-size: 1.5em;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  transition: border-color 0.3s;
+}
+
+#ticketCount:focus {
+  border-color: #000000;
+  outline: none;
+}
+
+/* Botones rápidos */
+.quick-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  margin-top: 15px;
+}
+
+/* Estilo para los botones de incremento y decremento */
+.quick-buttons button {
+  background: linear-gradient(135deg, #36970c, #000000, #235605);
+  border: none;
+  border-radius: 20%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.8em;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+/* Efecto en hover para botones */
+.quick-buttons button:hover {
+  background: linear-gradient(135deg, #3c3b3b, #000000);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+
+
+/* Resumen */
+.selection-summary {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.selection-summary h3 {
+  margin-top: 0;
+  text-align: center;
+  color: #333;
+}
+
+/* Botón comprar */
+#buyTicketsBtn {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2em;
+  border: n;
+  border-radius: 10px;
+    background: linear-gradient(135deg, #36970c, #000000, #235605);
+
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#buyTicketsBtn:hover {
+    border-color: #40ff00;
+ 
+}
+
+/* Estilos para el resto del formulario ... (igual que antes, ajustando si quieres) */
+
+
+  /* Hidden sections */
+  #purchaseForm, #paymentSection, #confirmationPopup {
+    display: none;
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: #000000;
+    color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 8px;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 16px 0;
+    box-sizing: border-box;
+  }
+  label {
+    font-weight: bold;
+  }
+  .payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .payment-method {
+    flex: 1 1 45%;
+    background-color: #2b2b2b;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    color: rgb(255, 255, 255);
+  }
+  .payment-method:hover {
+    background-color: #d0d0d0;
+    color: black;
+  }
+  #paymentDetails {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    color: black;
+    border-radius: 6px;
+  }
+  
+
+
+#uploadProof {
+  margin-top: 20px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+#proofFile {
+  display: none; /* Ocultamos el input original */
+}
+
+/* Estilo para la etiqueta que actúa como botón */
+.custom-file-label {
+  display: inline-block;
+  padding: 12px 24px;
+    background: linear-gradient(135deg, #aeab0f95, #000000, #9b9d0c80);
+  
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.custom-file-label:hover {
+  background-color: #afbd35; /* tono más oscuro en hover */
+  transform: translateY(-2px);
+}
+
+/* Opcional: Mostrar el nombre del archivo seleccionado */
+#fileName {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 14px;
+  color: #333;
+}
+
+
+
+
+
+
+
+  #submitOrder {
+    display: block;
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #ae0f0f, #000000, #ae0f0f);
+    color: white;
+    border: solid;
+    border-radius: 8px;
+    border-color: #ae0f0f;
+    cursor: pointer;
+  }
+  #submitOrder:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+      border-color: #f23228;
+      transform: scale(1.05);
+    }
+  /* Confirmation popup styles */
+  #confirmationPopup {
+  display: none; /* Hidden initially */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#popupMessage {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+  button.closePopup {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  button.closePopup:hover {
+    background-color:#0056b3;
+  }
+/* ============ Estilo para el formulario =========== */
+/* ============ Estilo para el formulario =========== */
+
+  </style>
+</head>
+<body>
+  
+  
+     
+    <div id="loading" class="loading-screen">
+        <h2>PREPARADO PARA HACER DINERO <br><br> BE READY TO MAKE MONEY</h2>
+        <img id="loadingImage" src="logo.png" alt="Cargando..." />
+    </div>
+    
+
+<header>
+  <div class="falling-numbers"></div>
+  <!-- Aquí tu imagen de anonymous -->
+  <img src="header2.png" alt="Anonymous" class="anonymous-face" />
+</header>
+
+
+
+<!-- MENÚ DE OPCIONES -->
+<!-- Botón toggle -->
+<button class="toggle-btn" id="toggleBtn">Menú</button>
+
+<!-- Menú sticky en esquina inferior derecha -->
+<div class="sticky-menu" id="stickyMenu">
+  <a href="#inicio" class="menu-link">Inicio</a>
+  <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+  <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+  <a href="#soporte" class="menu-link">Soporte</a>
+</div>
+
+
+
+<!-- Menú original centrado -->
+<div class="navigation-container">
+  <div class="menu-box" id="menuBox">
+    <a href="#inicio" class="menu-link">Inicio</a>
+    <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+    <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+    <a href="#soporte" class="menu-link">Soporte</a>
+  </div>
+</div>
+<!-- FIN DE MENÚ DE OPCIONES -->
+
+
+
+
+
+<!-- Nueva sección de la carta -->
+<!-- Nueva sección de la carta -->
+<div id="cardSection" class="card-section">
+  <h2>Sorteo #1 - Cash es king</h2>
+  <p>🏆Ganador del sorteo: $4.000 USD 💸💎💵<br>
+<br>
+🥇Jugador top: $1.000 USD💸💎💵<br>
+<br>
+🥈5 tickets premiados: $300 USD💸💎💵</p>
+  <a href="#a" class="enter-button" id="showTicketsBtn">VER SORTEO</a>
+</div>
+
+
+
+
+
+
+
+<!-- Sección del código de compra de tickets inicialmente oculta -->
+<div id="ticketSection" style="display:none;">
+  
+  <h1>SORTEO #1 - Cash es king</h1>
+  <div class="details">
+    <div class="prizes-date">
+        <p> Lotería SUPERGANA - DOMINGO 30 Noviembre </p>
+    </div>
+    <h2 class="prize">$4.000USD <br></h2>
+    
+    <!-- Contenedor de la lista en la esquina inferior izquierda -->
+    <div class="prizes-container">
+        <ul>
+            <li class="prizes-list">
+                Participante con más tickets $1.000USD
+            </li>
+            <li class="prizes-list">
+                5 tickets premiados $300USD
+            </li>
+            <li class="prizes-list">
+                Premios especiales y mucho más
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+  
+
+  <div class="ticket-selection">
+  <h2>Elige tus tickets</h2>
+  <div class="tickets-control">
+    <button id="decrementBtn">-</button>
+    <input type="number" id="ticketCount" min="1" max="10000" value="1" />
+    <button id="incrementBtn">+</button>
+
+  </div>
+  <div class="quick-buttons">
+    <button data-value="5">5</button>
+    <button data-value="10">10</button>
+    <button data-value="20">20</button>
+    <button data-value="50">50</button>
+  </div>
+  <div class="selection-summary" id="selectionSummary">
+    <h3>Resumen</h3>
+    <p id="ticketsSelected">Tickets: 1</p>
+    <p id="usdPrice">USD: $1.00</p>
+    <p id="vesPrice">VES: Bs. 140</p>
+  </div>
+  <button id="buyTicketsBtn" class="primary-btn">COMPRAR TICKETS</button>
+</div>
+
+
+  <!-- Purchase Form -->
+  <div id="purchaseForm" style="display:none;">
+    <h2>Completa los datos</h2>
+    <form id="orderForm">
+      <label for="fullName">Nombre y Apellido:</label>
+      <input type="text" id="fullName" required />
+
+      <label for="phone">WhatsApp:</label>
+      <input type="tel" id="phone" required />
+
+      <label for="email">Correo Electrónico:</label>
+      <input type="email" id="email" required />
+
+      <input type="hidden" id="totalTickets" />
+      <input type="hidden" id="totalUSD" />
+      <input type="hidden" id="totalVES" />
+
+      <h3>Método de Pago</h3>
+      <div class="payment-methods">
+        <div class="payment-method" data-method="Pago Movil">Pago Movil</div>
+        <div class="payment-method" data-method="Zelle">Zelle</div>
+        <div class="payment-method" data-method="Binance">Binance</div>
+        <div class="payment-method" data-method="Paypal">Paypal</div>
+      </div>
+
+      <div id="paymentDetails" style="display:none;">
+  <h4><span id="selectedMethod"></span></h4>
+    <p id="importeTotal"></p>
+  <div id="bankDetailsContent"> <!-- Bank details will be inserted here --> </div>
+</div>
+
+
+      <div id="uploadProof">
+  <label for="proofFile" class="custom-file-label">Sube tu comprobante:</label>
+  <input type="file" id="proofFile" accept=".jpg,.png,.pdf" required />
+</div>
+
+
+      <button type="button" id="submitOrder">ENVIAR COMPROBANTE</button>
+    </form>
+  </div>
+
+  <!-- Confirmation Popup -->
+  <div id="confirmationPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:20px; border-radius:10px; max-width:300px; margin:auto; text-align:center;">
+      <h2>Gracias!</h2>
+      <p>Su pago ha sido enviado exitosamente. Con fé todo se logra. #Puramelma</p>
+      <button class="closePopup" id="closePopupBtn">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  
+// ======== Configuración del loading =========
+// ======== Configuración del loading =========
+const loadingImageSrc = 'logo.png'; // Cambia esto por la ruta de tu imagen
+const loadingDuration = 4400; // duración en milisegundos (ejemplo: 3000ms = 3 segundos)
+
+// Asigna la imagen en el elemento
+const loadingImage = document.getElementById('loadingImage');
+loadingImage.src = loadingImageSrc;
+
+// Mostrar y ocultar la pantalla de carga
+window.addEventListener('load', () => {
+  const loadingScreen = document.getElementById('loading');
+
+  // La pantalla de carga ya está visible por defecto, la ocultamos después del tiempo
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+  }, loadingDuration);
+});
+// ======== Configuración del loading =========
+// ======== Configuración del loading =========
+
+
+
+// ======== Falling numbers =========
+// ======== Falling numbers =========
+  // Función para crear números flotantes
+  function createFallingNumber() {
+    const container = document.querySelector('.falling-numbers');
+    const number = document.createElement('div');
+
+    const num = Math.random() < 0.5 ? 0 : 1;
+    number.textContent = num;
+    number.className = 'falling-number';
+
+    const header = document.querySelector('header');
+    const headerWidth = header.offsetWidth;
+    const margin = 20;
+    const zoneWidth = (headerWidth - 2 * margin) / 2;
+
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+
+    let posX;
+    if (side === 'left') {
+      posX = Math.random() * zoneWidth + margin;
+    } else {
+      posX = Math.random() * zoneWidth + margin + zoneWidth;
+    }
+
+    number.style.left = `${posX}px`;
+    number.style.top = `-50px`;
+    container.appendChild(number);
+
+    number.addEventListener('animationend', () => {
+      if (container.contains(number)) {
+        container.removeChild(number);
+      }
+    });
+  }
+
+  setInterval(createFallingNumber, 235);
+
+ 
+// ======== Falling numbers =========
+// ======== Falling numbers =========
+
+
+
+
+// ======== MENU TOGGLE =========
+// ======== MENU TOGGLE =========
+ // Obtener elementos
+const toggleBtn = document.getElementById('toggleBtn');
+const stickyMenu = document.getElementById('stickyMenu');
+
+// Mostrar u ocultar el menú al hacer clic en el botón
+toggleBtn.addEventListener('click', () => {
+  stickyMenu.classList.toggle('sticky-active');
+});
+
+// Opcional: gestionar la visibilidad del menú en scroll si quieres que aparezca solo después de cierto desplazamiento
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY || window.pageYOffset;
+  const triggerPoint = 200; // ajusta a tu preferencia
+  if (scrollY > triggerPoint) {
+    // Puedes hacer que el botón sea fijo siempre, o solo en ciertos puntos
+    // Aquí, simplemente no necesitas ocultarlo
+  }
+});
+
+// Opcional: cerrar el menú al hacer clic en alguna opción en móvil
+document.querySelectorAll('.menu-link').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 600) {
+      stickyMenu.classList.remove('sticky-active');
+    }
+  });
+});
+
+// ======== MENU TOGGLE =========
+// ======== MENU TOGGLE =========
+
+
+
+
+
+
+
+// ======== EFECTO CARTA VISIBLE =========
+// ======== EFECTO CARTA VISIBLE =========
+ // Detectar cuando la sección entra en vista
+  window.addEventListener('scroll', () => {
+    const section = document.getElementById('cardSection');
+    const rect = section.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    if (rect.top <= windowHeight - 50) {
+      // Añadir la clase para activar la animación solo una vez
+      section.classList.add('card-visible');
+    }
+  });  
+// ======== EFECTO CARTA VISIBLE =========
+// ======== EFECTO CARTA VISIBLE =========
+
+
+
+
+
+
+
+
+
+
+// ======== SELECTION AND FORM =========
+// ======== SELECTION AND FORM =========
+ // Mostrar la sección de tickets al hacer clic en "Ingresar a la carta"
+  document.getElementById('showTicketsBtn').addEventListener('click', () => {
+    document.getElementById('cardSection').style.display = 'none'; // opcional, oculta la carta original
+    document.getElementById('ticketSection').style.display = 'block'; // muestra la sección de compra
+    
+    // Opcional: desplazar hacia abajo
+    document.getElementById('ticketSection').scrollIntoView({behavior: "smooth"});
+  });
+
+  // El resto de tu script permanece igual
+
+  // Variables y funciones para la selección de tickets...
+  const ticketInput = document.getElementById('ticketCount');
+  const ticketsDisplay = document.getElementById('ticketsSelected');
+  const usdDisplay = document.getElementById('usdPrice');
+  const vesDisplay = document.getElementById('vesPrice');
+
+  const quickButtons = document.querySelectorAll('.quick-buttons button');
+
+  const selectionSummary = document.getElementById('selectionSummary');
+
+  const buyTicketsBtn = document.getElementById('buyTicketsBtn');
+
+  const purchaseFormDiv = document.getElementById('purchaseForm');
+
+  const totalTicketsInput = document.getElementById('totalTickets');
+  const totalUSDInput = document.getElementById('totalUSD');
+  const totalVESInput = document.getElementById('totalVES');
+
+  const orderForm = document.getElementById('orderForm');
+
+  const paymentMethodsDiv = document.querySelector('.payment-methods');
+  const paymentDetailsDiv = document.getElementById('paymentDetails');
+  const selectedMethodSpan = document.getElementById('selectedMethod');
+  const bankDetailsContent = document.getElementById('bankDetailsContent');
+
+  const proofFileInput = document.getElementById('proofFile');
+
+  const confirmationPopup = document.getElementById('confirmationPopup');
+
+  let selectedPaymentMethod = '';
+
+
+//Aumentar y Disminuir
+const incrementBtn = document.getElementById('incrementBtn');
+const decrementBtn = document.getElementById('decrementBtn');
+
+incrementBtn.addEventListener('click', () => {
+  const currentCount = parseInt(ticketInput.value);
+  updateSelection(currentCount + 1);
+});
+
+decrementBtn.addEventListener('click', () => {
+  const currentCount = parseInt(ticketInput.value);
+  updateSelection(currentCount - 1);
+});
+
+
+
+
+  // Funciones y eventos para manejo de tickets...
+  function updateSelection(count) {
+    if (count < 1) count = 1;
+    if (count > 10000) count = 10000;
+    ticketInput.value = count;
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    const count = parseInt(ticketInput.value);
+    ticketsDisplay.textContent = `Tickets: ${count}`;
+    const usdPrice = (count * 1).toFixed(2);
+    const vesPrice = count * 140;
+    usdDisplay.textContent = `USD: $${usdPrice}`;
+    vesDisplay.textContent = `VES: Bs. ${vesPrice}`;
+  }
+
+  quickButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      updateSelection(parseInt(btn.dataset.value));
+    });
+  });
+
+  ticketInput.addEventListener('input', () => {
+    updateDisplay();
+  });
+
+  document.getElementById('buyTicketsBtn').addEventListener('click', () => {
+    // Llenar los datos ocultos
+    const count = parseInt(ticketInput.value);
+    totalTicketsInput.value = count;
+    totalUSDInput.value = (count * 1).toFixed(2);
+    totalVESInput.value = count * 140;
+
+    // Mostrar formulario de compra
+    document.getElementById('purchaseForm').style.display = 'block';
+
+    // Opcional: desplazarse hacia el formulario
+    document.getElementById('purchaseForm').scrollIntoView({behavior: "smooth"});
+  });
+
+  // Selección de método de pago
+  // Cuando el usuario selecciona un método de pago
+document.querySelectorAll('.payment-method').forEach(div => {
+  div.addEventListener('click', () => {
+    selectedPaymentMethod = div.dataset.method;
+    // Resaltar método seleccionado
+    document.querySelectorAll('.payment-method').forEach(d => d.style.border = 'none');
+    div.style.border = '2px solid #007bff';
+
+    // Mostrar detalles del método
+    document.getElementById('selectedMethod').textContent = selectedPaymentMethod;
+    document.getElementById('paymentDetails').style.display = 'block';
+
+    // Actualizar el importe total dependiendo del método
+    updateImporteTotal();
+    // Insertar detalles del método
+    switch(selectedPaymentMethod) {
+      case 'Pago Movil':
+        bankDetailsContent.innerHTML = `
+          <p>Banco Fondo Común (0151)</p>
+          <p>V-27053243</p>
+          <p>04242104172</p>
+        `;
+        break;
+      case 'Zelle':
+        bankDetailsContent.innerHTML = `
+          <p>Email: anicova@gmail.com</p>
+        `;
+        break;
+      case 'Binance':
+        bankDetailsContent.innerHTML = `
+          <p>Wallet Address: bnb1exampleaddressxyz</p>
+        `;
+        break;
+      case 'Paypal':
+        bankDetailsContent.innerHTML = `
+          <p>PayPal Email: juanperez@gmail.com</p>
+        `;
+        break;
+      default:
+        bankDetailsContent.innerHTML = '';
+    }
+  });
+});
+
+// Función para actualizar el importe total en la sección "Importe total"
+function updateImporteTotal() {
+  const ticketCount = parseInt(document.getElementById('ticketCount').value);
+  // Valor en USD y VES
+  const usdAmount = (ticketCount * 1).toFixed(2);
+  const vesAmount = ticketCount * 140;
+
+  if (selectedPaymentMethod === 'Pago Movil') {
+    document.getElementById('importeTotal').textContent = `Monto: Bs. ${vesAmount}`;
+  } else {
+    document.getElementById('importeTotal').textContent = `Monto: $${usdAmount}`;
+  }
+}
+
+// También, para mantener actualizado el importe si el usuario cambia tickets o en quick buttons
+function updateDisplay() {
+  const count = parseInt(ticketInput.value);
+  ticketsDisplay.textContent = `Tickets: ${count}`;
+  const usdPrice = (count * 1).toFixed(2);
+  const vesPrice = count * 140;
+  usdDisplay.textContent = `Monto: $${usdPrice}`;
+  vesDisplay.textContent = `Monto: Bs. ${vesPrice}`;
+
+  // Actualizar el importe total en la sección de pago si ya hay método seleccionado
+  if (document.getElementById('paymentDetails').style.display === 'block') {
+    updateImporteTotal();
+  }
+}
+
+// Y, cuando el usuario cambie la cantidad de tickets con los botones o input, también actualiza el importe total
+ticketInput.addEventListener('input', () => {
+  updateDisplay();
+});
+
+
+  
+
+  document.getElementById('submitOrder').addEventListener('click', () => {
+    // Validar formulario
+    if (!selectedPaymentMethod) {
+      alert('Por favor, selecciona un método de pago.');
+      return;
+    }
+    const proofFile = proofFileInput.files[0];
+    if (!proofFile) {
+      alert('Por favor, sube tu comprobante.');
+      return;
+    }
+
+    // Preparar datos
+    const formData = new FormData();
+    formData.append('fullName', document.getElementById('fullName').value);
+    formData.append('phone', document.getElementById('phone').value);
+    formData.append('email', document.getElementById('email').value);
+    formData.append('tickets', totalTicketsInput.value);
+    formData.append('usd', totalUSDInput.value);
+    formData.append('ves', totalVESInput.value);
+    formData.append('paymentMethod', selectedPaymentMethod);
+    formData.append('proof', proofFile);
+
+    // Enviar
+    fetch('http://localhost:3001/submit', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.message) {
+        // Mostrar popup
+        document.getElementById('confirmationPopup').style.display = 'flex';
+      } else {
+        alert('Error: ' + data.error);
+      }
+    })
+    .catch(error => {
+      alert('Ocurrió un error al enviar tu orden.');
+      console.error(error);
+    });
+  });
+
+  // Cerrar popup
+  document.getElementById('closePopupBtn').addEventListener('click', () => {
+    document.getElementById('confirmationPopup').style.display = 'none';
+  });
+
+
+
+  // BOTON SUBIR ARCHIVO
+  //MOSTRAR NOMBRE DE ARCHIVO
+  const fileInput = document.getElementById('proofFile');
+const fileLabel = document.querySelector('.custom-file-label');
+
+fileInput.addEventListener('change', () => {
+  const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : 'Ningún archivo seleccionado';
+  // Puedes mostrar el nombre del archivo en algún elemento si quieres
+  // Por ejemplo:
+  let fileNameDisplay = document.getElementById('fileName');
+  if (!fileNameDisplay) {
+    fileNameDisplay = document.createElement('div');
+    fileNameDisplay.id = 'fileName';
+    fileLabel.parentNode.insertBefore(fileNameDisplay, fileLabel.nextSibling);
+  }
+  fileNameDisplay.textContent = fileName;
+});
+
+  //MOSTRAR NOMBRE DE ARCHIVO
+  //MOSTRAR NOMBRE DE ARCHIVO
+  
+// ======== SELECTION AND FORM =========
+// ======== SELECTION AND FORM =========
+</script>
+
+</body>
+</html>
